@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+BASE="${BASE_URL:-http://localhost:8000}"
+curl -sf -X POST "$BASE/api/v1/demo/reset" && echo " -> reset"

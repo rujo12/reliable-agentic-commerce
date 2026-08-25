@@ -1,0 +1,32 @@
+# Fly.io deployment (single-process profile, SQLite + in-process bus).
+# Deploy:  fly launch --copy-config --now   (or: fly deploy)
+app = "reliable-agentic-commerce"
+primary_region = "sin"
+
+[build]
+  dockerfile = "../Dockerfile"
+
+[env]
+  APP_ENV = "production"
+  EVENT_BUS = "inprocess"
+  DATABASE_URL = "sqlite+aiosqlite:////data/rac.db"
+  GENERATOR_AUTOSTART = "true"
+  GENERATOR_EVENTS_PER_SECOND = "6"
+  DEMO_STALE_AFTER_SECONDS = "25"
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    path = "/health"
+    interval = "20s"
+    timeout = "5s"
+
+[mounts]
+  source = "rac_data"
+  destination = "/data"

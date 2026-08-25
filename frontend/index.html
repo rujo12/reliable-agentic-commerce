@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reliable Agentic Commerce</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">R</div>
+      <div>
+        <h1>Reliable Agentic Commerce</h1>
+        <div class="sub">NDR recovery agent with data-aware execution guardrails</div>
+      </div>
+    </div>
+    <div class="pills" id="statusPills"></div>
+  </div>
+
+  <div class="controls">
+    <div class="group"><span class="label">Demo</span>
+      <button class="btn primary" data-act="start">Start</button>
+      <button class="btn" data-act="stop">Stop</button>
+      <button class="btn danger" data-act="reset">Reset</button>
+    </div>
+    <div class="divider"></div>
+    <div class="group"><span class="label">Run</span>
+      <button class="btn" data-act="run-normal-ndr">Run Normal NDR</button>
+    </div>
+    <div class="divider"></div>
+    <div class="group"><span class="label">Failure</span>
+      <button class="btn warn" data-act="inject-schema-drift">Inject Schema Drift</button>
+      <button class="btn" data-act="restore-schema">Restore Schema</button>
+    </div>
+    <div class="divider"></div>
+    <div class="group"><span class="label">Recover</span>
+      <button class="btn" data-act="deploy-parser-v2">Deploy Parser V2</button>
+      <button class="btn" data-act="replay-dlq">Replay DLQ</button>
+      <button class="btn" data-act="rebuild-features">Rebuild Features</button>
+    </div>
+    <div class="divider"></div>
+    <div class="group"><span class="label">Agent</span>
+      <select id="rolloutSelect" class="btn" style="padding:6px 8px;">
+        <option value="BLOCKED">BLOCKED</option>
+        <option value="SHADOW">SHADOW</option>
+        <option value="10_PERCENT">10%</option>
+        <option value="50_PERCENT">50%</option>
+        <option value="FULL" selected>FULL</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="sidebar" id="nav">
+      <div class="nav-item active" data-sec="overview"><span class="ico">▦</span> Overview</div>
+      <div class="nav-item" data-sec="incidents"><span class="ico">⚠</span> Incident Workbench</div>
+      <div class="nav-item" data-sec="quality"><span class="ico">◈</span> Data Quality &amp; Lineage</div>
+      <div class="nav-item" data-sec="ml"><span class="ico">◉</span> ML Health</div>
+      <div class="nav-item" data-sec="traces"><span class="ico">↝</span> Agent Traces</div>
+      <div class="nav-item" data-sec="dlq"><span class="ico">▤</span> DLQ / Replay</div>
+      <div class="nav-item" data-sec="arch"><span class="ico">◫</span> Architecture</div>
+      <div class="nav-item" data-sec="merchant"><span class="ico">☺</span> Merchant View</div>
+    </nav>
+
+    <main class="content">
+      <!-- OVERVIEW -->
+      <section class="section active" id="sec-overview">
+        <div class="section-head"><h2>System Overview</h2><p>Live runtime metrics from the backend — nothing on this screen is hard-coded.</p></div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="panel">
+          <h3>Pipeline</h3>
+          <p class="desc">Producer → API → Event Bus → Validator → Normalizer → Features → Model → Agent → Guardrail</p>
+          <div class="pipeline" id="pipeline"></div>
+        </div>
+      </section>
+
+      <!-- INCIDENTS -->
+      <section class="section" id="sec-incidents">
+        <div class="section-head"><h2>Incident Workbench</h2><p>Incidents open, escalate and resolve from live signals.</p></div>
+        <div id="incidentList"></div>
+      </section>
+
+      <!-- DATA QUALITY -->
+      <section class="section" id="sec-quality">
+        <div class="section-head"><h2>Data Quality &amp; Lineage</h2><p>Six dimensions computed per dataset from actual database state.</p></div>
+        <div class="panel"><div class="table-wrap"><table id="dqTable"></table></div></div>
+        <div class="panel">
+          <h3>Lineage</h3>
+          <p class="desc">How a single courier field propagates to an agent action.</p>
+          <div class="lineage" id="lineage"></div>
+        </div>
+      </section>
+
+      <!-- ML HEALTH -->
+      <section class="section" id="sec-ml">
+        <div class="section-head"><h2>ML Health</h2><p>Model status and synthetic evaluation metrics for <span class="mono">recovery_model_v1</span>.</p></div>
+        <div class="kpi-grid" id="mlKpis"></div>
+        <div class="panel"><h3>Synthetic evaluation metrics</h3><p class="desc">Computed on held-out synthetic test data only — not representative of any real platform.</p><div class="table-wrap"><table id="mlMetrics"></table></div></div>
+      </section>
+
+      <!-- TRACES -->
+      <section class="section" id="sec-traces">
+        <div class="section-head"><h2>Agent Traces</h2><p>Every agent run is an auditable decision. Click a run to see its end-to-end trace.</p></div>
+        <div class="two-col">
+          <div class="panel"><h3>Recent agent runs</h3><div id="runList"></div></div>
+          <div class="panel"><h3>Trace timeline</h3><div id="traceView"><p class="muted">Select a run to view its trace.</p></div></div>
+        </div>
+      </section>
+
+      <!-- DLQ -->
+      <section class="section" id="sec-dlq">
+        <div class="section-head"><h2>DLQ / Replay</h2><p>Invalid events are quarantined — never deleted — and replayed idempotently through the active parser.</p></div>
+        <div class="kpi-grid" id="dlqKpis"></div>
+        <div class="panel"><div class="table-wrap"><table id="dlqTable"></table></div></div>
+      </section>
+
+      <!-- ARCHITECTURE -->
+      <section class="section" id="sec-arch">
+        <div class="section-head"><h2>Architecture</h2><p>A small, real distributed system — not 20 microservices.</p></div>
+        <div class="panel" id="archPanel"></div>
+      </section>
+
+      <!-- MERCHANT -->
+      <section class="section" id="sec-merchant">
+        <div class="section-head"><h2>Merchant View</h2><p>Why are my deliveries failing today?</p></div>
+        <div class="panel" id="merchantAnswer"></div>
+        <div class="panel">
+          <h3>Recommended priority orders</h3>
+          <p class="desc">Highest expected recoverable GMV first.</p>
+          <div style="margin-bottom:12px"><button class="btn primary" data-act="run-normal-ndr">▶ Run Recovery Agent</button></div>
+          <div class="table-wrap"><table id="merchantTable"></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="disclaimer">
+    Independent engineering prototype. <b>Synthetic data only.</b> Not affiliated with, and not representative of, any real company's internal architecture.
+    WhatsApp / voice / courier actions are simulated.
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "roc_auc": 0.7434086775960589,
+  "precision": 0.668903803131991,
+  "recall": 0.6720474049856968,
+  "f1": 0.670471919274284,
+  "confusion_matrix": [
+    [
+      3478,
+      1628
+    ],
+    [
+      1605,
+      3289
+    ]
+  ],
+  "n_train": 40000,
+  "n_test": 10000,
+  "positive_rate": 0.48944,
+  "note": "Metrics computed on SYNTHETIC data only; not representative of production."
+}

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Local runtime state
+*.db
+*.sqlite
+*.sqlite3
+rac.db*
+
+# Secrets - NEVER commit
+.env
+*.pem
+*.key
+
+# ML training CSV is large + regenerated deterministically by `make train`.
+# The trained model artifact (recovery_model_v1.joblib) IS committed so the
+# public deploy can predict immediately without a training step.
+ml/data/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+*.db
+*.sqlite*
+rac.db*
+test_rac.db*
+ml/data/
+docs/screenshots/
+server.log
+.env

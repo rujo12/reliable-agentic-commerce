@@ -282,4 +282,4 @@ provided for **Render**, **Railway** and **Fly.io**; the default profile needs n
 external broker or database. A reviewer only opens the URL — no Docker, Python,
 credentials, or setup.
 
-_Live URL: added here once the service is deployed._
+_Live URL: https://reliable-agentic-commerce.onrender.com/

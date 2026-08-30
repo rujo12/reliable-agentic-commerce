@@ -92,7 +92,12 @@ class AgentExecutor:
                         status = result["status"]
                         metrics.agent_actions_executed_total.labels(action_type=action).inc()
                         await record_trace(session, trace_id, "tool", _TOOL_DONE.get(action, "SIMULATED"), "OK")
-                        unsafe = bool(gates_failing)  # would be a violation; expected False
+                        action_name = getattr(action, "value", action)
+                        unsafe = bool(gates_failing) and action_name in {
+                            "SEND_WHATSAPP",
+                            "SCHEDULE_VOICE_CALL",
+                            "REQUEST_DELIVERY_REATTEMPT",
+                        }
                         await record_trace(session, trace_id, "guardrail", "ALLOW", "OK", decision.reason)
                     else:  # SHADOW - decide but never execute
                         result = {"status": "shadow_no_execute", "rollout": STATE.agent_rollout}

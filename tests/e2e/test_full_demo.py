@@ -4,6 +4,7 @@ Drives the real ASGI app through HTTP, asserting the central thesis: no unsafe
 external action is ever executed while data/model health gates are failing.
 """
 import asyncio
+from datetime import datetime, timedelta, timezone
 
 import httpx
 import pytest
@@ -36,7 +37,7 @@ async def test_full_failure_and_recovery():
             await c.post("/api/v1/events/orders", json={
                 "order_id": "ORD-E1", "merchant_id": "MER-1", "customer_id": "CUS-1",
                 "order_value": 6000, "payment_type": "PREPAID", "pincode": "201301",
-                "created_at": "2026-08-25T10:00:00Z",
+                "created_at": (datetime.now(timezone.utc) - timedelta(hours=2)).isoformat(),
             })
             await c.post("/api/v1/events/shipments", json={
                 "shipment_id": "SHP-E1", "order_id": "ORD-E1", "merchant_id": "MER-1",
